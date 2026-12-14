@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Migration atlas · TESSERA</title>
+  <meta name="description" content="Trace migration to Hong Kong through historical maps, community histories and satellite images from 1840 to today.">
+  <link rel="icon" href="media/tessera-mark.svg" type="image/svg+xml">
+  <link rel="preload" href="media/dmsans.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="vendor/leaflet/leaflet.css">
+  <link rel="stylesheet" href="atlas.css">
+  <link rel="stylesheet" href="map-tools.css">
+  <link rel="stylesheet" href="atlas-reading.css">
+  <link rel="stylesheet" href="atlas-views.css">
+  <link rel="stylesheet" href="panorama.css">
+  <link rel="stylesheet" href="city-inline.css">
+  <link rel="stylesheet" href="atlas-timeline.css">
+  <script defer src="site.js"></script>
+  <script defer src="vendor/leaflet/leaflet.js"></script>
+  <script defer src="atlas-land.js"></script>
+  <script defer src="atlas-data.js"></script>
+  <script defer src="atlas-roads.js"></script>
+  <script defer src="atlas-labels.js"></script>
+  <script defer src="atlas-views.js"></script>
+  <script defer src="atlas-reading.js"></script>
+  <script defer src="atlas-page.js"></script>
+  <script defer src="atlas-bubble.js"></script>
+  <script defer src="harbour-eras.js"></script>
+  <script defer src="atlas.js"></script>
+  <script defer src="city-view.js"></script>
+</head>
+<body>
+<header id="site-header"></header>
+<main id="main" class="atlas-page">
+  <header class="at-mast">
+    <div class="at-title-block"><h1>Migration <em>atlas.</em></h1></div>
+    <div id="at-view-switcher"></div>
+    <label class="at-layer-label"><span>Map view</span>
+      <select id="at-layer">
+        <option value="survey">Historical sheets</option>
+        <option value="region">Regional routes</option>
+        <option value="harbour">3D harbour</option>
+      </select>
+    </label>
+  </header>
+  <noscript>The interactive atlas needs JavaScript. <a href="journal.html">Read the archive’s introductory essays.</a></noscript>
+  <div class="at-controls">
+    <div class="at-group" role="group" aria-label="Community">
+      <button type="button" class="at-chip" data-group="mainland" aria-pressed="true"><i></i>Mainland Chinese</button>
+      <button type="button" class="at-chip" data-group="south-asian" aria-pressed="false"><i></i>South Asians</button>
+      <button type="button" class="at-chip" data-group="domestic" aria-pressed="false"><i></i>Domestic workers</button>
+    </div>
+    <div class="at-utilities">
+      <div id="at-index-trigger"></div>
+      <button type="button" id="at-guide-link" aria-label="Open the map guide" aria-haspopup="dialog" title="Map guide and sources"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M9.4 9a2.7 2.7 0 1 1 4 2.4c-1.1.6-1.4 1.1-1.4 2M12 16.4v.1"/></svg></button>
+      <button type="button" id="at-share" title="Copy atlas link" aria-label="Copy atlas link"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="m9 15 6-6m-7 4-1 1a3.5 3.5 0 0 0 5 5l3-3a3.5 3.5 0 0 0 0-5m1 0 1-1a3.5 3.5 0 0 0-5-5L9 8a3.5 3.5 0 0 0 0 5"/></svg><span>Copy atlas link</span></button>
+      <span class="at-sr" id="at-copy-status" role="status"></span>
+    </div>
+  </div>
+  <div class="at-spread">
+    <section class="at-cartography" aria-label="Map and timeline">
+      <div class="at-map-frame">
+        <div id="at-map" aria-label="Interactive map. Use arrow keys to pan and plus or minus to zoom."></div>
+        <div class="at-sheet-head">
+          <label class="at-label-switch" hidden><input type="checkbox" id="at-labels" aria-label="Modern labels">Labels</label>
+          <div id="at-compare-mount"></div>
+        </div>
+        <div class="at-map-label"><strong id="at-map-title">Hong Kong</strong><span id="at-map-edition"></span></div>
+        <div id="at-oblique" hidden>
+        </div>
+        <div class="harbour-heading"><strong>Victoria Harbour</strong><span id="harbour-date"></span></div>
+        <div class="at-map-tools">
+          <button type="button" id="at-zoom-in" aria-label="Zoom in" title="Zoom in">+</button>
+          <button type="button" id="at-zoom-out" aria-label="Zoom out" title="Zoom out">−</button>
+          <button type="button" id="at-reset" aria-label="Return to Hong Kong" title="Return to Hong Kong"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="6"/><path d="M12 2v4m0 12v4M2 12h4m12 0h4"/><circle cx="12" cy="12" r="1"/></svg></button>
+        </div>
+        <button type="button" id="at-camera" hidden>Show north-up plan</button>
+        <button type="button" id="open-city-model" hidden>Explore in 3D</button>
+      </div>
+      <div class="at-timeline">
+        <button type="button" id="at-play" aria-label="Play migration timeline" title="Play migration timeline">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3v18l15-9z"/><path d="M6 4h4v16H6zM14 4h4v16h-4z"/></svg>
+        </button>
+        <div id="harbour-eras" role="group" aria-label="Harbour models">
+          <input id="harbour-year" type="range" aria-label="Harbour year" min="1927" max="2026" step="1" value="2026">
+        </div>
+        <div class="at-year-wrap"><label for="at-year">Selected year</label><output id="at-year-readout" for="at-year">1949</output></div>
+        <div class="at-range-wrap"><input id="at-year" type="range" min="1840" max="2026" step="1" value="1949"><div id="at-record-ticks" aria-hidden="true"></div><div class="at-ticks" aria-hidden="true"><span id="at-min">1840</span><span id="at-mid" hidden></span><span id="at-max">2026</span></div></div>
+        <div id="at-sequence"></div>
+      </div>
+    </section>
+    <article class="at-record" hidden aria-labelledby="at-record-title">
+      <button type="button" id="story-close" aria-label="Close story"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M5 5l10 10M15 5 5 15"/></svg></button>
+      <div class="at-record-kicker">
+        <span id="at-community-label" class="at-sr">Mainland Chinese</span>
+        <div class="at-location">
+          <strong id="at-record-date"></strong>
+          <button type="button" id="at-locate" title="Locate on map"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 10c0 6-8 12-8 12S4 16 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.7"/></svg><span class="at-sr">Locate on map </span><span id="at-record-place"></span></button>
+        </div>
+      </div>
+      <h2 id="at-record-title" tabindex="-1"></h2>
+      <p class="at-record-text" id="at-record-text"></p>
+      <div class="at-source-block"><span class="at-sr">Source</span><a class="at-source-link" id="at-source">Read the source</a></div>
+      <div class="at-extras"><div id="at-inquiry"></div><details class="at-nearby" id="at-nearby" hidden><summary></summary><div></div></details></div>
+      <div class="at-jump" hidden><label for="at-record-select">Browse records</label><select id="at-record-select"></select></div>
+    </article>
+  </div>
+  <dialog id="at-guide" aria-labelledby="at-guide-title">
+    <header><h2 id="at-guide-title">Map guide &amp; sources</h2><form method="dialog"><button>Close</button></form></header>
+    <p class="guide-stories">Choose a community and move the year slider or press Play. The small marks show years with stories. Hover over a point to preview a story, then click or tap to read more.</p>
+    <p class="guide-city">Slide between 1927 and today or press Play to watch the city change. Choose <strong>From above</strong> to inspect the shoreline, or <strong>Explore in 3D</strong> to rotate and zoom. Move through the years while exploring to keep the same viewpoint.</p>
+    <div id="at-legend" class="at-map-legend"></div>
+    <div class="at-reading">
+    <div><h2>Reading this map</h2><p id="at-sheet-note"></p><p id="at-sheet-credit"></p>
+      <p class="guide-stories">Modern labels show present-day districts, neighbourhoods and selected roads for orientation. Zoom in for street names. Roads and names may have changed since the date on the map. Road data © <a href="https://www.openstreetmap.org/copyright">OpenStreetMap contributors</a> (ODbL), via <a href="https://openfreemap.org/">OpenFreeMap</a> and OpenMapTiles.</p>
+    </div>
+    <div class="guide-stories"><h2>Following the records</h2><p>A footprint marks a documented place. A dot in a ring marks a record about a wider area, such as a citywide count. In the regional view, dashed lines connect places named by a source. A line shows a regional connection and gives no measure of how many people travelled.</p></div>
+    </div>
+  </dialog>
+</main>
+<footer id="site-footer"></footer>
+</body>
+</html>

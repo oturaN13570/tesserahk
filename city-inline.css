@@ -1,0 +1,138 @@
+/* The expanding brackets mirror the horizontal reveal of the panorama. */
+.atlas-page .at-map-frame #open-city-model {
+  position:absolute;
+  z-index:12;
+  inset:auto auto 22px 50%;
+  transform:translateX(-50%);
+  display:inline-flex; align-items:center; justify-content:center;
+  gap:14px; min-width:190px; min-height:50px; padding:12px 20px;
+  font:650 1rem/1.2 var(--sans); white-space:nowrap;
+  background:var(--ink); color:#fff; border:0; border-radius:40px;
+  box-shadow:0 4px 20px #0d20263b;
+  transition:color .32s,background-color .32s,gap .38s cubic-bezier(.2,.8,.3,1);
+}
+.atlas-page .at-map-frame #open-city-model::before,
+.atlas-page .at-map-frame #open-city-model::after {
+  content:""; display:block; width:7px; height:16px;
+  border:2px solid currentColor; border-radius:4px 0 0 4px; border-right:none;
+  transition:transform .5s cubic-bezier(.25,.82,.16,1);
+}
+.atlas-page .at-map-frame #open-city-model::after {transform:scaleX(-1)}
+.atlas-page .at-map-frame #open-city-model[aria-expanded=true] {background:var(--paper);color:var(--ink);gap:9px}
+.atlas-page .at-map-frame #open-city-model[aria-expanded=true]::before {transform:scaleX(-1)}
+.atlas-page .at-map-frame #open-city-model[aria-expanded=true]::after {transform:scaleX(1)}
+@media(hover:hover) {
+  .atlas-page .at-map-frame #open-city-model[aria-expanded=false]:hover {gap:25px;background:#0c1110}
+  .atlas-page .at-map-frame #open-city-model[aria-expanded=true]:hover {gap:5px;background:#fff}
+}
+.atlas-page .at-map-frame #at-camera {
+  inset:16px 16px auto auto; padding:10px 15px; min-height:40px;
+  border:0; border-radius:24px; font:600 .875rem/1.2 var(--sans);
+  background:#fffffff2; color:var(--ink); box-shadow:0 2px 8px #1a231f19;
+}
+.atlas-page .at-map-frame #at-camera:hover {background:var(--paper)}
+/* Keep the same frame and timeline in the page flow at full width. */
+.atlas-page .at-cartography.is-city-open {
+  height:100vh; height:100dvh;
+  min-height:315px; max-height:none; overflow:visible;
+}
+.atlas-page .is-city-open .at-map-frame {
+  flex:1 1 0; height:auto; max-height:none; min-height:0;
+  width:var(--city-width); margin-left:calc((100% - var(--city-width)) / 2);
+  border-radius:0; background:#bed3d6;
+}
+.atlas-page .is-city-open .at-map-frame > :not(#open-city-model):not(#city-stage) {visibility:hidden}
+.atlas-page .is-city-open .at-timeline:has(#harbour-eras) {flex:none;padding-block:14px}
+#city-stage {
+  position:absolute; inset:0; z-index:10; isolation:isolate;
+  background:linear-gradient(180deg,#b4d1dc,#dae2dc);
+}
+#city-stage :is(.city-scene,.city-still,model-viewer) {
+  position:absolute; inset:0; width:100%; height:100%; display:block;
+}
+#city-stage model-viewer {
+  --progress-bar-height:0; --poster-color:transparent; --progress-mask:transparent;
+  background:transparent; touch-action:none;
+}
+#city-stage .city-still {object-fit:cover; pointer-events:none; transition:opacity .42s}
+#city-stage.city-ready .city-still {opacity:0}
+#city-stage svg {
+  width:20px; height:20px; fill:none; stroke:currentColor; stroke-width:1.8;
+  stroke-linecap:round; stroke-linejoin:round; flex:none;
+}
+#city-stage button {
+  display:inline-flex; align-items:center; justify-content:center;
+  font:600 .9rem/1.3 var(--sans); border:0; background:none; cursor:pointer;
+  color:var(--ink); padding:0; border-radius:26px; min-height:42px;
+}
+#city-stage button:disabled {opacity:.4; cursor:default}
+#city-stage .city-tools,#city-stage .city-about button,#city-sources {
+  background:#fffef8f5; box-shadow:0 3px 15px #10241e21; border-radius:26px;
+}
+#city-stage button:enabled:hover {background:white}
+#city-stage .city-tools {position:absolute; right:22px; top:50%; transform:translateY(-50%); display:grid}
+#city-stage .city-tools button {height:44px; width:44px}
+#city-stage .city-about {position:absolute; top:20px; left:22px}
+#city-stage .city-about button {padding:9px 17px 9px 12px; gap:8px}
+#city-sources {
+  width:min(365px,100vw - 90px); max-height:calc(60dvh - 52px); overflow:auto;
+  font-size:.9rem; line-height:1.45; margin-top:8px; padding:18px; border-radius:18px;
+}
+#city-sources p {margin:8px 0}
+#city-sources div {color:#414948; font-size:.84rem}
+#city-sources a {color:var(--teal)}
+#city-stage .city-feedback {
+  position:absolute; left:50%; bottom:87px; transform:translateX(-50%);
+  padding:8px 15px; text-align:center; border-radius:22px;
+  font:500 .875rem/1.4 var(--sans); width:max-content; max-width:min(88%,36ch);
+  color:white; background:#132124cf; pointer-events:none;
+}
+#city-stage .city-feedback button {display:block; padding:0 12px; margin:8px auto 0; background:var(--paper); pointer-events:auto}
+@media(max-width:600px) {
+  .atlas-page .at-map-frame #open-city-model {bottom:16px; min-width:174px; min-height:46px; font-size:.94rem; padding-inline:14px}
+  .atlas-page .at-map-frame #at-camera {top:12px; right:12px; font-size:.82rem; padding-inline:12px}
+  #city-stage .city-about {top:14px; left:14px}
+  #city-stage .city-tools {right:12px}
+  #city-stage .city-feedback {bottom:76px}
+}
+@media(max-height:475px) {
+  #city-stage .city-feedback {bottom:72px}
+  #city-sources {max-height:calc(100dvh - 150px)}
+  .atlas-page .at-map-frame #open-city-model {bottom:12px}
+}
+/* A single scene stays mounted, including in the inline preview. */
+#city-stage canvas{display:block;width:100%;height:100%}
+#city-stage .city-still{pointer-events:none}
+.at-cartography:not(.is-city-open) #city-stage{z-index:2}
+.at-cartography:not(.is-city-open) .city-about,
+.at-cartography:not(.is-city-open) .city-tools{display:none}
+.harbour-plan .at-cartography #city-stage .city-tools{display:grid;top:80px;right:16px;transform:none}
+.atlas-page .harbour-heading{pointer-events:none}
+.atlas-page.harbour-panorama .at-timeline:has(#harbour-eras){
+  grid-template-columns:auto minmax(0,1fr);width:min(980px,100%);margin:auto;gap:18px;padding:13px 10px 5px
+}
+.harbour-panorama #harbour-eras{--inset:0px;width:calc(100% - 50px);height:43px;padding:0;display:block}
+#harbour-eras button{position:absolute;transform:translateX(-50%);width:54px;top:14px;line-height:1.3;font-size:.9rem}
+#harbour-eras button::before{width:7px;height:7px}
+.play-years{display:none;width:39px;height:39px;place-items:center;cursor:pointer;background:var(--ink);color:white;border:none;border-radius:50%}
+.atlas-page.harbour-panorama .at-timeline:has(#harbour-eras)>.play-years{display:grid}
+.at-cartography:not(.is-city-open) #city-stage .city-tools{display:none}
+.harbour-plan .at-cartography:not(.is-city-open) #city-stage .city-tools{display:grid}
+.play-years:hover{background:var(--red)}
+.play-years svg{fill:currentColor;width:17px;height:17px}
+#harbour-year::-webkit-slider-thumb{width:18px;height:18px}
+#harbour-year:focus-visible{outline:none}
+#harbour-year:focus-visible::-webkit-slider-thumb{box-shadow:0 0 0 3px #176c78}
+#harbour-year:focus-visible::-moz-range-thumb{box-shadow:0 0 0 3px #176c78}
+@media(max-width:900px){
+  .atlas-page.harbour-panorama .at-timeline:has(#harbour-eras){gap:9px;padding-inline:0}
+  #harbour-eras button[data-era="2018"]{display:none}
+}
+@media(max-width:570px){
+  #harbour-eras button[data-era="1970"],#harbour-eras button[data-era="2000"]{display:none}
+  .play-years{width:34px;height:34px}
+  #harbour-eras button{font-size:.83rem}
+}
+@media(max-height:480px){
+  .atlas-page.harbour-panorama .at-timeline:has(#harbour-eras){padding-block:6px 0}
+}

@@ -1,0 +1,27 @@
+{
+  "bounds": [
+    114.12997630060637,
+    22.273132614366308,
+    114.19402369939364,
+    22.31286738563369
+  ],
+  "order": [
+    "west",
+    "south",
+    "east",
+    "north"
+  ],
+  "projection": "WGS84 local tangent plane, north up; bounds approximate at sea level",
+  "centre": [
+    114.162,
+    22.293
+  ],
+  "widthMetres": 6600,
+  "heightMetres": 4400,
+  "width": 1440,
+  "height": 960,
+  "credit": "3D data \u00a9 Government of the Hong Kong SAR, Lands Department",
+  "source": "https://tools.csdi.gov.hk/csdi-webpage/apidoc/3d-visualisation-map-api",
+  "shoreline": "Coastline \u00a9 OpenStreetMap contributors (ODbL), OpenFreeMap / OpenMapTiles",
+  "shorelineLicence": "https://www.openstreetmap.org/copyright"
+}

@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Volunteer in Hong Kong · TESSERA</title>
+  <link rel="icon" href="media/tessera-mark.svg" type="image/svg+xml">
+  <meta name="description" content="Use maps, oral histories and museum objects to explore Hong Kong in four short classroom activities.">
+  <link rel="preload" href="media/dmsans.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="reading.css">
+  <script src="site.js" defer></script>
+</head>
+<body>
+<header id="site-header"></header>
+<main id="main" class="reading-page">
+  <div class="rd-wrap">
+    <header class="rd-mast">
+      <p class="rd-kicker">Student activities</p>
+      <h1>Explore <em>Hong Kong.</em></h1>
+      <p class="rd-intro">Choose an activity, follow the evidence and write a short reflection. Sources open in new tabs so you can keep your notes here.</p>
+    </header>
+    <nav class="rd-index" aria-label="Activities">
+      <a href="#shore">Shorelines</a><a href="#voices">Interviews</a><a href="#sundays">Sunday gatherings</a><a href="#mosque">Kowloon Mosque</a>
+    </nav>
+    <section id="shore" class="lesson">
+      <figure class="rd-print"><img src="media/harbour-chart-small.webp" alt="" loading="lazy"></figure>
+      <div class="rd-prose">
+        <p class="rd-kicker">Map study · 15 minutes</p>
+        <h2>Where did the harbour go?</h2>
+        <p><a target="_blank" rel="noopener" href="atlas.html?group=mainland&amp;year=1949&amp;compare=50">Open the shoreline comparison</a>. Slide between the 1927 survey and the 2025 image. Find the western edge of Kowloon, then follow the coast south towards the ferry piers.</p>
+        <label for="notes-shore">Sketch both shorelines or name a place that changed. In three sentences, explain what you see and what else you would need to establish when it changed.</label>
+        <textarea id="notes-shore" rows="4" placeholder="Write your reflection here"></textarea>
+      </div>
+    </section>
+    <section id="voices" class="lesson">
+      <figure class="rd-print"><img src="media/canal-road-small.webp" alt="" loading="lazy"></figure>
+      <div class="rd-prose">
+        <p class="rd-kicker">Oral history · 20 minutes</p>
+        <h2>What makes a visitor a regular?</h2>
+        <p>Read <a target="_blank" rel="noopener" href="journal.html#interviews">both practitioner narratives</a>. Make two columns. In each, note how the practitioner learned Da Siu Yan and what she says visitors want. Compare your notes with the <a target="_blank" rel="noopener" href="https://www.gohk.gov.hk/en/spots/spot_detail.php?spot=Ngo+Keng+Kiu">district guide to Ngo Keng Kiu</a>.</p>
+        <label for="notes-voices">Write a short reflection on one detail only the interviews revealed. What question would you ask a customer to learn a different perspective?</label>
+        <textarea id="notes-voices" rows="4" placeholder="Write your reflection here"></textarea>
+      </div>
+    </section>
+    <section id="sundays" class="lesson">
+      <figure class="rd-print"><img src="media/central-gathering-small.webp" alt="" loading="lazy"></figure>
+      <div class="rd-prose">
+        <p class="rd-kicker">Data study · 15 minutes</p>
+        <h2>How did Central become a meeting place?</h2>
+        <p>Follow the domestic workers timeline from <a target="_blank" rel="noopener" href="atlas.html?group=domestic&amp;year=1975">Statue Square in 1975</a> to <a target="_blank" rel="noopener" href="atlas.html?group=domestic&amp;year=1988">the footbridges in 1988</a>. Check the 1975 and 1988 figures in the linked table.</p>
+        <label for="notes-sundays">Calculate the increase in the number of Filipina domestic workers. What can a photograph of a Sunday gathering tell you that the table cannot?</label>
+        <textarea id="notes-sundays" rows="4" placeholder="Write your reflection here"></textarea>
+      </div>
+    </section>
+    <section id="mosque" class="lesson">
+      <figure class="rd-print"><img src="media/thomson-harbour.webp" alt="" loading="lazy"></figure>
+      <div class="rd-prose">
+        <p class="rd-kicker">Source study · 10 minutes</p>
+        <h2>What outlasted the regiment?</h2>
+        <p>Read the Kowloon Mosque records for <a target="_blank" rel="noopener" href="atlas.html?group=south-asian&amp;year=1896">1896</a> and <a target="_blank" rel="noopener" href="atlas.html?group=south-asian&amp;year=1905">1905</a>. Examine the <a target="_blank" rel="noopener" href="https://collection.nam.ac.uk/detail.php?acc=2013-10-20-60-6">National Army Museum’s badge</a> and the dates in its catalogue.</p>
+        <label for="notes-mosque">Write a 60-word museum label connecting a soldier’s badge to the mosque. Include one date and a question the object leaves unanswered.</label>
+        <textarea id="notes-mosque" rows="4" placeholder="Write your reflection here"></textarea>
+      </div>
+    </section>
+    <div class="rd-project-actions lesson-save">
+      <button type="button" id="save-notes" class="home-primary">Download reflections</button>
+      <span>Download your notes before leaving this page. They stay on your device.</span>
+    </div>
+    <p class="rd-image-note">Images from <a href="journal.html#reading-a-map">the 1845 map</a>, <a href="community.html#photo-credits">the community projects</a> and <a href="https://commons.wikimedia.org/wiki/File:HONG-KONG_HARBOUR.jpg">John Thomson’s 1869 harbour photograph</a>.</p>
+    <script src="activities.js" defer></script>
+  </div>
+</main>
+<footer id="site-footer"></footer>
+</body>
+</html>

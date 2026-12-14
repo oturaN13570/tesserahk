@@ -1,0 +1,145 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>TESSERA — Mosaics of humanity | Hong Kong heritage atlas</title>
+  <meta name="description" content="Explore the people, journeys and everyday traditions that have shaped Hong Kong through a migration atlas, community projects and readings.">
+  <meta name="theme-color" content="#a9cfca">
+  <link rel="icon" href="media/tessera-mark.svg" type="image/svg+xml">
+
+  <link rel="preload" href="media/dmsans.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="media/newsreader.woff" as="font" type="font/woff" crossorigin>
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="harbour-home.css">
+  <script defer src="site.js"></script>
+  <script type="module" src="harbour-home.js"></script>
+</head>
+<body class="opening-page">
+  <header id="site-header"></header>
+  <main id="main">
+    <section class="harbour-opening" aria-labelledby="opening-title">
+      <div class="harbour-view">
+      <div class="harbour-sky" aria-hidden="true">
+        <div class="evening-sun"></div>
+        <svg viewBox="0 0 1600 340" preserveAspectRatio="none">
+          <path fill="#bba58c" d="M0 155Q40 130 80 140T159 130Q173 119 208 140T280 146L339 138Q366 150 400 127L449 110Q471 118 496 94Q542 63 586 87T665 96Q725 76 781 116T878 142Q935 108 976 106T1085 127Q1138 125 1180 140T1312 115Q1367 91 1404 104T1498 74Q1523 75 1552 95L1600 102V340H0Z"/>
+          <path fill="#779995" d="M0 155Q38 166 69 165T129 169Q159 161 186 147T240 141L300 161Q331 168 361 166T427 184L472 189Q510 163 539 156T591 126Q630 137 653 121T726 143Q752 150 792 148T839 163Q920 101 950 112L998 130Q1057 147 1084 136L1150 117 1269 164Q1314 131 1344 140T1414 136L1482 118 1600 161V340H0Z"/>
+        </svg>
+        <svg class="birds" viewBox="0 0 122 58" fill="currentColor">
+          <path d="M0 9q14-3 22 5Q26 3 45 0 28 6 23 20 15 10 0 9zm64 31q9-1 17 4 8-8 22-6-14 1-22 10-7-6-17-8zm29-21q8-2 13 0 6-6 16-7-10 3-15 11-6-4-14-4z"/>
+        </svg>
+      </div>
+      <picture>
+        <source media="(max-aspect-ratio: 3/5)" srcset="media/first-portrait.webp">
+        <source media="(max-aspect-ratio: 1/1)" srcset="media/first-tablet.webp">
+        <img class="opening-still" alt="" src="media/first-wide.webp" fetchpriority="high">
+      </picture>
+      <div id="opening-scene"></div>
+      </div>
+      <div class="opening-headline">
+        <h1 id="opening-title">TESSERA</h1>
+        <p>A living atlas of Hong Kong’s people, journeys and traditions.</p>
+      </div>
+      <div class="opening-controls">
+        <div class="harbour-film">
+          <button type="button" id="film-play" title="Play harbour history" aria-label="Play harbour history" disabled>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3v18l15-9z"/><path d="M6 4h4v16H6zM14 4h4v16h-4z"/></svg>
+          </button>
+          <div class="film-date"><span>Victoria Harbour</span><output for="film-year" id="film-date" aria-live="off">1927</output></div>
+          <input id="film-year" aria-label="Victoria Harbour year" min="1927" max="2026" type="range" value="1927" disabled>
+        </div>
+        <a class="enter-home" href="#discover">Enter archive <svg viewBox="0 0 22 22" aria-hidden="true"><path d="M11 3v16m-7-7 7 7 7-7"/></svg></a>
+        <button type="button" id="explore-opening" aria-expanded="false" aria-controls="opening-scene" disabled>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 2 9 5v10l-9 5-9-5V7zM3 7l9 5 9-5m-9 5v10"/></svg><span>Explore in 3D</span>
+        </button>
+      </div>
+      <div class="opening-tools" hidden>
+        <button type="button" aria-label="Zoom in" data-action="in">+</button>
+        <button type="button" aria-label="Zoom out" data-action="out">−</button>
+        <button type="button" aria-label="Reset camera" data-action="reset">↺</button>
+      </div>
+      <p id="opening-note" role="status"></p>
+    </section>
+    <div id="discover" tabindex="-1">
+      <section class="collections" aria-labelledby="archive-title">
+        <div class="home-wrap">
+          <div class="archive-heading">
+            <h2 id="archive-title">Inside the <em>archive.</em></h2>
+            <a class="harbour-link" href="atlas.html?view=harbour&amp;era=2026">Explore the 3D harbour <span aria-hidden="true">↗</span></a>
+          </div>
+          <div class="archive-grid">
+            <a class="archive-entry" href="atlas.html" aria-labelledby="archive-atlas-link">
+              <div class="collection-band"><span lang="zh-Hant">移民地圖</span><span>01</span></div>
+              <figure class="atlas-thumb"><img src="media/harbour-chart.webp" srcset="media/harbour-chart-small.webp 420w, media/harbour-chart.webp 1800w" sizes="(max-width:700px) 90vw, 29vw" width="1800" height="1435" alt="An 1845 chart of Hong Kong Island."></figure>
+              <h3 id="archive-atlas-link">Migration atlas</h3>
+              <p>Trace 44 stories across three communities, from the 1840s to today.</p>
+            </a>
+            <a class="archive-entry" href="community.html" aria-labelledby="archive-community-link">
+              <div class="collection-band"><span lang="zh-Hant">社區計劃</span><span>02</span></div>
+              <figure class="community-thumb"><img src="media/canal-road.webp" srcset="media/canal-road-small.webp 420w, media/canal-road.webp 1480w" sizes="(max-width:700px) 90vw, 29vw" width="1480" height="1110" alt="Practitioners and visitors beneath the Canal Road Flyover."></figure>
+              <h3 id="archive-community-link">Community projects</h3>
+              <p>Meet Da Siu Yan practitioners and explore financial workshops for migrant workers.</p>
+            </a>
+            <a class="archive-entry" href="journal.html" aria-labelledby="archive-journal-link">
+              <div class="collection-band"><span lang="zh-Hant">文章與論文</span><span>03</span></div>
+              <figure class="reading-thumb"><img src="media/thomson-harbour.webp" width="800" height="400" alt="Boats at anchor in an archival photograph of Hong Kong harbour."></figure>
+              <h3 id="archive-journal-link">Blog &amp; papers</h3>
+              <p>Read interviews, explore field notes and see what an old map leaves out.</p>
+            </a>
+          </div>
+          <p class="home-image-credit">Canal Road photograph by LN9267 · <a href="community.html#photo-credits">Credits and licence</a></p>
+        </div>
+      </section>
+      <section class="street-story" aria-labelledby="street-title">
+        <div class="home-wrap street-layout">
+          <figure>
+            <img src="media/central-gathering.webp" srcset="media/central-gathering-small.webp 420w, media/central-gathering.webp 1480w" sizes="(max-width:760px) 90vw, 44vw" width="1480" height="1110" loading="lazy" alt="Groups of domestic workers sit together in the open ground floor of the HSBC building in Central.">
+            <figcaption>Central, 2010 · <a href="community.html#photo-credits">Photograph by Mk2010</a></figcaption>
+          </figure>
+          <div class="street-copy">
+            <p class="home-kicker"><span lang="zh-Hant">中環</span> From the atlas</p>
+            <h2 id="street-title">Sundays <em>in Central.</em></h2>
+            <p>When your workplace is someone else’s home, where do you meet friends on your day off?</p>
+            <div class="street-years" role="group" aria-label="Choose a story from Central">
+              <button type="button" aria-pressed="true" aria-controls="story-1975">1975</button>
+              <button type="button" aria-pressed="false" aria-controls="story-1982">1982</button>
+              <button type="button" aria-pressed="false" aria-controls="story-1988">1988</button>
+            </div>
+            <div class="street-place" id="story-1975">
+              <h3>Statue Square</h3>
+              <p>Filipina domestic workers recalled meeting beside the bronze statue of Sir Thomas Jackson. It gave friends who worked in different homes a landmark everyone could find.</p>
+              <a href="atlas.html?group=domestic&amp;year=1975&amp;record=statue-square&amp;read=1">Read the atlas story</a>
+            </div>
+            <div class="street-place" id="story-1982">
+              <h3>World Wide House</h3>
+              <p>One stop could mean sending money home, picking up familiar food and catching up with friends. Shops around World Wide House became part of a Sunday routine.</p>
+              <a href="atlas.html?group=domestic&amp;year=1982&amp;record=world-wide-house&amp;read=1">Read the atlas story</a>
+            </div>
+            <div class="street-place" id="story-1988">
+              <h3>Central’s footbridges</h3>
+              <p>During the week, commuters hurried along the covered walkways. On Sundays, friends could sit together there for hours, sheltered from the sun and rain.</p>
+              <a href="atlas.html?group=domestic&amp;year=1988&amp;record=central-walkways&amp;read=1">Read the atlas story</a>
+            </div>
+          </div>
+        </div>
+      </section>
+      <section id="philosophy" aria-labelledby="philosophy-title">
+        <div class="home-wrap home-hero">
+          <div class="home-introduction">
+            <p class="home-kicker"><span lang="zh-Hant">香港</span> Our philosophy</p>
+            <h2 id="philosophy-title">Mosaics of <em>humanity.</em></h2>
+            <p class="home-intro">Hong Kong’s history lives in everyday places. A footbridge becomes a meeting place. A ritual finds a home under a flyover. Who are the people behind these moments, and where did their journeys begin?</p>
+            <p class="home-intro">TESSERA brings maps, interviews and community research together so young people can discover the histories that shape their city.</p>
+            <div class="home-actions"><a class="home-primary" href="about.html#founder">Meet the founder</a><a href="activities.html" class="home-textlink">Student activities</a></div>
+          </div>
+          <figure class="home-art">
+            <img src="media/tram.webp" srcset="media/tram-small.webp 760w, media/tram.webp 1448w" sizes="(max-width:700px) 92vw, (min-width:1550px) 748px, 50vw" width="1448" height="1086" loading="lazy" alt="An imagined collage of two women walking beside a red Hong Kong tram, with a junk sailing across the harbour.">
+          </figure>
+        </div>
+      </section>
+    </div>
+  </main>
+  <footer id="site-footer"></footer>
+</body>
+</html>
